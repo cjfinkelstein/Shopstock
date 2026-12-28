@@ -198,13 +198,18 @@ const COMMERCIAL_STEPS: WizardStep[] = [
     groups: [
       {
         intro: "Rough-in wiring for the following switches:",
-        items: ["Push Button Switch (Standard)", "Push Button Switch (Basic)", "Toggle Switch", "Occupancy Sensor Switch"],
+        items: [
+          "Push Button Switch (Standard)", "Push Button Switch (Basic)", "Toggle Switch", "Occupancy Sensor Switch",
+          "Motor Rated Switch", "Occupancy Sensor", "Daylight Sensor",
+        ],
       },
       {
         intro: "Rough-in wiring for the following outlets:",
         items: [
           "Duplex Outlet", "Duplex Outlet w/ Plug-Load Control", "Quad Outlet", "Quad Outlet w/ Plug-Load Control",
-          "Quad Floor Outlet", "GFCI Outlet", "Weatherproof GFCI Outlet", "Specialty Outlet", "Sign Receptacle",
+          "Quad Floor Outlet", "GFCI Outlet", "Weatherproof GFCI Outlet", "Quad GFCI Outlet", "Specialty Outlet",
+          "Sign Receptacle", "Ceiling Mounted Duplex Outlet", "Floor Mounted Receptacle", "Cable TV Outlet",
+          "Floor Box (Quad Receptacle + 2 Voice/Data Outlets)",
         ],
       },
       {
@@ -224,11 +229,14 @@ const COMMERCIAL_STEPS: WizardStep[] = [
         items: [
           "Air Handler", "Furnace", "Condenser", "Rooftop Unit", "Exhaust Fan", "Water Heater", "Baseboard Heater",
           "Motorized Damper", "Fire Alarm Control Panel", "Circulator Pump", "Hand Dryer", "Car Charger",
+          "Disconnect Switch", "Electric Motor",
         ],
       },
       {
         intro: "Data rough-in (final termination by others):",
-        items: ["Data Outlet"],
+        items: [
+          "Data Outlet", "Voice Outlet", "Fiber Data Outlet", "SIPR Data Outlet", "RJ45 Voice and Data Outlet",
+        ],
       },
     ],
   },
@@ -665,6 +673,12 @@ const ITEM_COST_OVERRIDES: Record<string, Record<string, { material: string; lab
     "Push Button Switch (Basic)": { material: "10", labor: "40" },
     "Toggle Switch": { material: "20", labor: "40" }, // Eastern Ave -- Mainspring doesn't have this item
     "Occupancy Sensor Switch": { material: "20", labor: "40" }, // Eastern Ave
+    // No real job data for these three yet -- priced in line with the
+    // nearest comparable switch/sensor already on this list, flag for CJ
+    // to correct once a real job shows the actual numbers.
+    "Motor Rated Switch": { material: "20", labor: "40" },
+    "Occupancy Sensor": { material: "20", labor: "40" },
+    "Daylight Sensor": { material: "20", labor: "40" },
     "Duplex Outlet": { material: "10", labor: "40" },
     "Duplex Outlet w/ Plug-Load Control": { material: "10", labor: "40" },
     "Quad Outlet": { material: "10", labor: "50" },
@@ -672,8 +686,13 @@ const ITEM_COST_OVERRIDES: Record<string, Record<string, { material: string; lab
     "Quad Floor Outlet": { material: "10", labor: "50" }, // 7 Church Ln
     "GFCI Outlet": { material: "10", labor: "40" },
     "Weatherproof GFCI Outlet": { material: "10", labor: "40" },
+    "Quad GFCI Outlet": { material: "10", labor: "50" }, // no real job data yet -- same rate as Quad Outlet
     "Specialty Outlet": { material: "10", labor: "40" },
     "Sign Receptacle": { material: "20", labor: "40" }, // Eastern Ave only
+    "Ceiling Mounted Duplex Outlet": { material: "10", labor: "40" }, // no real job data yet
+    "Floor Mounted Receptacle": { material: "10", labor: "50" }, // no real job data yet -- same rate as Quad Floor Outlet
+    "Cable TV Outlet": { material: "15", labor: "40" }, // no real job data yet -- same rate as Data Outlet
+    "Floor Box (Quad Receptacle + 2 Voice/Data Outlets)": { material: "30", labor: "50" }, // no real job data yet
     'Recessed Light (4")': { material: "10", labor: "40" },
     "Recessed Light w/ Battery Backup": { material: "10", labor: "40" },
     "2x2 Light": { material: "10", labor: "40" },
@@ -712,7 +731,13 @@ const ITEM_COST_OVERRIDES: Record<string, Record<string, { material: string; lab
     "Circulator Pump": { material: "20", labor: "40" },
     "Hand Dryer": { material: "20", labor: "40" }, // 7 Church Ln
     "Car Charger": { material: "600", labor: "400" }, // 7 Church Ln
+    "Disconnect Switch": { material: "20", labor: "40" }, // no real job data yet
+    "Electric Motor": { material: "100", labor: "40" }, // no real job data yet -- same rate as Air Handler/Water Heater
     "Data Outlet": { material: "15", labor: "40" },
+    "Voice Outlet": { material: "15", labor: "40" }, // no real job data yet -- same rate as Data Outlet
+    "Fiber Data Outlet": { material: "20", labor: "40" }, // no real job data yet
+    "SIPR Data Outlet": { material: "20", labor: "40" }, // no real job data yet
+    "RJ45 Voice and Data Outlet": { material: "15", labor: "40" }, // no real job data yet -- same rate as Data Outlet
   },
   "Commercial Outlet Installation": {
     "Duplex Outlet": { material: "7", labor: "50" },

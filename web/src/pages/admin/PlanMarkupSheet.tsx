@@ -86,6 +86,7 @@ const COMMERCIAL_ROUGH_IN_ITEMS: { group: string; type: PlanSymbolType; item: st
   ].map((item) => ({ group: "Fixtures", type: "light" as PlanSymbolType, item }))),
   ...([
     "Push Button Switch (Standard)", "Push Button Switch (Basic)", "Toggle Switch", "Occupancy Sensor Switch",
+    "Motor Rated Switch", "Occupancy Sensor", "Daylight Sensor",
   ].map((item) => ({ group: "Switches & Outlets", type: "switch" as PlanSymbolType, item }))),
   { group: "Switches & Outlets", type: "duplex", item: "Duplex Outlet" },
   { group: "Switches & Outlets", type: "duplex", item: "Duplex Outlet w/ Plug-Load Control" },
@@ -94,9 +95,18 @@ const COMMERCIAL_ROUGH_IN_ITEMS: { group: string; type: PlanSymbolType; item: st
   { group: "Switches & Outlets", type: "duplex", item: "Quad Floor Outlet" },
   { group: "Switches & Outlets", type: "gfci", item: "GFCI Outlet" },
   { group: "Switches & Outlets", type: "gfci", item: "Weatherproof GFCI Outlet" },
+  { group: "Switches & Outlets", type: "gfci", item: "Quad GFCI Outlet" },
   { group: "Switches & Outlets", type: "duplex", item: "Specialty Outlet" },
   { group: "Switches & Outlets", type: "duplex", item: "Sign Receptacle" },
+  { group: "Switches & Outlets", type: "duplex", item: "Ceiling Mounted Duplex Outlet" },
+  { group: "Switches & Outlets", type: "duplex", item: "Floor Mounted Receptacle" },
+  { group: "Switches & Outlets", type: "duplex", item: "Cable TV Outlet" },
+  { group: "Switches & Outlets", type: "duplex", item: "Floor Box (Quad Receptacle + 2 Voice/Data Outlets)" },
   { group: "Switches & Outlets", type: "duplex", item: "Data Outlet" },
+  { group: "Switches & Outlets", type: "duplex", item: "Voice Outlet" },
+  { group: "Switches & Outlets", type: "duplex", item: "Fiber Data Outlet" },
+  { group: "Switches & Outlets", type: "duplex", item: "SIPR Data Outlet" },
+  { group: "Switches & Outlets", type: "duplex", item: "RJ45 Voice and Data Outlet" },
   { group: "Equipment", type: "panel", item: "Air Handler" },
   { group: "Equipment", type: "panel", item: "Furnace" },
   { group: "Equipment", type: "panel", item: "Condenser" },
@@ -109,6 +119,8 @@ const COMMERCIAL_ROUGH_IN_ITEMS: { group: string; type: PlanSymbolType; item: st
   { group: "Equipment", type: "panel", item: "Circulator Pump" },
   { group: "Equipment", type: "panel", item: "Hand Dryer" },
   { group: "Equipment", type: "panel", item: "Car Charger" },
+  { group: "Equipment", type: "panel", item: "Disconnect Switch" },
+  { group: "Equipment", type: "panel", item: "Electric Motor" },
 ];
 
 export default function PlanMarkupSheet({
