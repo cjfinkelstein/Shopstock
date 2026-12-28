@@ -739,3 +739,39 @@ class TestXlsxExport:
         # 10 * ($5 + $40) = $450 material+labor, +10% profit = $495.
         grand_total = ws.cell(row=ws.max_row, column=8).value
         assert grand_total == 495.0
+
+
+class TestEstimateNumbering:
+    """Regression coverage for _next_estimate_number -- it used to be a
+    plain row count (EST-{1001 + count}), which permanently desyncs from
+    reality the instant any estimate row is ever hard-deleted: the count
+    drops, but the number that row used stays handed out, so a later
+    create eventually recomputes that same already-used number and
+    crashes with a duplicate-key IntegrityError (this happened for real:
+    EST-1014). A real DELETE here, not the app's own soft-delete endpoint,
+    is what reproduces it."""
+
+    def test_survives_a_hard_deleted_row(self, client, seeded, db_session):
+        from app.models import Estimate
+
+        admin = login_admin(client)
+        numbers = []
+        for _ in range(4):
+            r = client.post("/api/v1/estimates", headers=admin, json={"scope_of_work": ""})
+            assert r.status_code == 201, r.text
+            numbers.append(r.json()["estimate_number"])
+        assert numbers == ["EST-1001", "EST-1002", "EST-1003", "EST-1004"]
+
+        # Hard-delete a LOWER-numbered row while higher ones still survive
+        # -- a plain row count drops from 4 to 3 here, so the old logic
+        # recomputed "EST-1001 + 3" = EST-1004, which the surviving row
+        # above is already using, crashing the next create with a
+        # duplicate-key IntegrityError (this happened for real: EST-1014).
+        db_session.query(Estimate).filter(Estimate.estimate_number == "EST-1002").delete()
+        db_session.commit()
+
+        r = client.post("/api/v1/estimates", headers=admin, json={"scope_of_work": ""})
+        assert r.status_code == 201, r.text
+        new_number = r.json()["estimate_number"]
+        assert new_number not in numbers
+        assert new_number == "EST-1005"
