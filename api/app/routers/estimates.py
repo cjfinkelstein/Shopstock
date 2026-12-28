@@ -149,8 +149,21 @@ STOPWORDS = {
 
 
 def _next_estimate_number(db: Session) -> str:
-    count = db.query(Estimate).count()
-    return f"EST-{1001 + count}"
+    """Based on the highest existing estimate_number, not a row count --
+    a count permanently desyncs from reality the moment any estimate is
+    ever hard-deleted (some were, before estimates got the soft-delete
+    "active" flag), since the count drops but every number already handed
+    out stays handed out. From that point on this kept recomputing an
+    already-used number, crashing estimate creation with a duplicate-key
+    error (EST-1014). Parsing the real high-water mark out of what's
+    actually in the table is immune to that regardless of which row, if
+    any, is missing."""
+    highest = 1000
+    for (number,) in db.query(Estimate.estimate_number).all():
+        suffix = (number or "").removeprefix("EST-")
+        if suffix.isdigit():
+            highest = max(highest, int(suffix))
+    return f"EST-{highest + 1}"
 
 
 def _singularize(word: str) -> str:
