@@ -199,8 +199,8 @@ const COMMERCIAL_STEPS: WizardStep[] = [
       {
         intro: "Rough-in wiring for the following switches:",
         items: [
-          "Push Button Switch (Standard)", "Push Button Switch (Basic)", "Toggle Switch", "Occupancy Sensor Switch",
-          "Motor Rated Switch", "Occupancy Sensor", "Daylight Sensor",
+          "Push Button Switch (Standard)", "Push Button Switch (Basic)", "Toggle Switch", "Three-Way Switch",
+          "Occupancy Sensor Switch", "Motor Rated Switch", "Occupancy Sensor", "Daylight Sensor",
         ],
       },
       {
@@ -263,8 +263,8 @@ const COMMERCIAL_STEPS: WizardStep[] = [
       {
         intro: "Supply and install:",
         items: [
-          "Push Button Switch (Standard)", "Push Button Switch (Basic)", "Toggle Switch", "Occupancy Sensor Switch",
-          "Unbreakable Nylon Cover Plate",
+          "Push Button Switch (Standard)", "Push Button Switch (Basic)", "Toggle Switch", "Three-Way Switch",
+          "Occupancy Sensor Switch", "Unbreakable Nylon Cover Plate",
         ],
       },
     ],
@@ -672,6 +672,7 @@ const ITEM_COST_OVERRIDES: Record<string, Record<string, { material: string; lab
     "Push Button Switch (Standard)": { material: "10", labor: "40" },
     "Push Button Switch (Basic)": { material: "10", labor: "40" },
     "Toggle Switch": { material: "20", labor: "40" }, // Eastern Ave -- Mainspring doesn't have this item
+    "Three-Way Switch": { material: "25", labor: "40" }, // no real job data yet -- a step up from Toggle Switch
     "Occupancy Sensor Switch": { material: "20", labor: "40" }, // Eastern Ave
     // No real job data for these three yet -- priced in line with the
     // nearest comparable switch/sensor already on this list, flag for CJ
@@ -755,6 +756,7 @@ const ITEM_COST_OVERRIDES: Record<string, Record<string, { material: string; lab
     "Push Button Switch (Standard)": { material: "80", labor: "40" },
     "Push Button Switch (Basic)": { material: "35", labor: "40" },
     "Toggle Switch": { material: "5", labor: "40" }, // Eastern Ave only
+    "Three-Way Switch": { material: "10", labor: "40" }, // no real job data yet -- a step up from Toggle Switch
     "Occupancy Sensor Switch": { material: "50", labor: "40" }, // Eastern Ave only
     "Unbreakable Nylon Cover Plate": { material: "3", labor: "5" },
   },
