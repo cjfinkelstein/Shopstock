@@ -85,8 +85,8 @@ const COMMERCIAL_ROUGH_IN_ITEMS: { group: string; type: PlanSymbolType; item: st
     "Ceiling Mounted Occupancy Sensor", "LED Bathroom Vanity Light", "LED Surface-Mounted Utility Light",
   ].map((item) => ({ group: "Fixtures", type: "light" as PlanSymbolType, item }))),
   ...([
-    "Push Button Switch (Standard)", "Push Button Switch (Basic)", "Toggle Switch", "Occupancy Sensor Switch",
-    "Motor Rated Switch", "Occupancy Sensor", "Daylight Sensor",
+    "Push Button Switch (Standard)", "Push Button Switch (Basic)", "Toggle Switch", "Three-Way Switch",
+    "Occupancy Sensor Switch", "Motor Rated Switch", "Occupancy Sensor", "Daylight Sensor",
   ].map((item) => ({ group: "Switches & Outlets", type: "switch" as PlanSymbolType, item }))),
   { group: "Switches & Outlets", type: "duplex", item: "Duplex Outlet" },
   { group: "Switches & Outlets", type: "duplex", item: "Duplex Outlet w/ Plug-Load Control" },
